@@ -129,6 +129,14 @@ async def frontend_config():
     return FileResponse(os.path.join(FRONTEND_DIR, "config.js"), media_type="application/javascript")
 
 
+@app.get("/runtime-config.js")
+async def frontend_runtime_config():
+    return FileResponse(
+        os.path.join(FRONTEND_DIR, "runtime-config.js"),
+        media_type="application/javascript",
+    )
+
+
 @app.get("/app.js")
 async def frontend_app():
     return FileResponse(os.path.join(FRONTEND_DIR, "app.js"), media_type="application/javascript")
